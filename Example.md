@@ -13,7 +13,7 @@ Maven:
 Gradle:
 
 ```
-testCompile "br.com.leonardoferreira:JBacon:jar:1.0.0"
+testCompile "br.com.leonardoferreira:JBacon:1.0.0"
 ```
 
 # Usage
