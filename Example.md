@@ -1,1 +1,133 @@
-Examples go here
+# Instaling
+
+Maven:
+
+```
+<dependency>
+    <groupId>br.com.leonardoferreira</groupId>
+    <artifactId>JBacon</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+
+Gradle:
+
+```
+testCompile "br.com.leonardoferreira:JBacon:jar:1.0.0"
+```
+
+# Usage
+
+It is recommended use with some fake data generator lib like [java-faker](https://github.com/DiUS/java-faker)
+
+Define factory class:
+
+```java
+@Component
+public class ContactFactory extends JBacon<Contact> {
+
+    @Autowired
+    private ContactRepository contactRepository;
+
+    @Override
+    public Contact getDefault() {
+        Faker faker = new Faker(new Locale("pt", "BR"));
+        Contact contact = new Contact();
+        contact.setName(faker.name().fullName());
+        contact.setEmail(faker.internet().emailAddress());
+        contact.setPhone(faker.phoneNumber().phoneNumber());
+        return contact;
+    }
+
+    @Override
+    public Contact getEmpty() {
+        return new Contact();
+    }
+
+    @Override
+    public void persist(Contact contact) {
+        contactRepository.save(contact);
+    }
+}
+```
+
+## Using factories
+
+```java
+// Returns a Contact instance that's not saved, based on default
+Contact build = contactFactory.build();
+
+// Returns a saved Contact instance, based on default
+Contact create = contactFactory.create();
+
+// Returns a saved list of Contact instance, based on default
+List<Contact> contacts = contactFactory.create(5);
+```
+## Using examples
+
+JBacon allows create object based on example.
+
+```java
+// All contacts create/build with this example will have "Leonardo Ferreira" as name, 
+// and others attributes will be fill based on getDefault
+Contact example = new Contact();
+example.setName("Leonardo Ferreira");
+
+Contact build = contactFactory.build(example);
+
+Contact create = contactFactory.create(example);
+
+List<Contact> = contactFactory.create(5, example);
+```
+
+## Using templates
+
+```java
+@Component
+public class ContactFactory extends JBacon<Contact> {
+
+    @Autowired
+    private ContactRepository contactRepository;
+
+    @Override
+    public Contact getDefault() {
+        Faker faker = new Faker(new Locale("pt", "BR"));
+        Contact contact = new Contact();
+        contact.setName(faker.name().fullName());
+        contact.setEmail(faker.internet().emailAddress());
+        contact.setPhone(faker.phoneNumber().phoneNumber());
+        return contact;
+    }
+
+    @JBaconTemplate("invalid")
+    public Contact invalidContact() {
+        Faker faker = new Faker(new Locale("pt", "BR"));
+        Contact contact = new Contact();
+        contact.setName(faker.name().fullName());
+        contact.setEmail("invalid_email");
+        contact.setPhone(faker.phoneNumber().phoneNumber());
+        return contact;
+    }
+
+    @Override
+    public Contact getEmpty() {
+        return new Contact();
+    }
+
+    @Override
+    public void persist(Contact contact) {
+        contactRepository.save(contact);
+    }
+}
+```
+
+```java
+// Returns a Contact instance that's not saved, based on invalid template
+Contact build = contactFactory.build();
+
+// Returns a saved Contact instance, based on invalid template
+Contact create = contactFactory.create();
+
+// Returns a saved list of Contact instance, based on invalid template
+List<Contact> contacts = contactFactory.create(5);
+```
