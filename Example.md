@@ -2,7 +2,7 @@
 
 Maven:
 
-```
+```xml
 <dependency>
     <groupId>br.com.leonardoferreira</groupId>
     <artifactId>JBacon</artifactId>
@@ -12,7 +12,7 @@ Maven:
 
 Gradle:
 
-```
+```groovy
 testCompile "br.com.leonardoferreira:JBacon:1.0.0"
 ```
 
