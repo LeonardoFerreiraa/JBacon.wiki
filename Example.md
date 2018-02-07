@@ -123,11 +123,11 @@ public class ContactFactory extends JBacon<Contact> {
 
 ```java
 // Returns a Contact instance that's not saved, based on invalid template
-Contact build = contactFactory.build();
+Contact build = contactFactory.build("invalid");
 
 // Returns a saved Contact instance, based on invalid template
-Contact create = contactFactory.create();
+Contact create = contactFactory.create("invalid");
 
 // Returns a saved list of Contact instance, based on invalid template
-List<Contact> contacts = contactFactory.create(5);
+List<Contact> contacts = contactFactory.create(5, "invalid");
 ```
