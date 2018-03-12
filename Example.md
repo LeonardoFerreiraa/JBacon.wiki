@@ -58,7 +58,7 @@ public class ContactFactory extends JBacon<Contact> {
 Contact build = contactFactory.build();
 
 // Returns a list of Contact instance that's not saved, based on default
-List<Contact> buildList = contactFactory.build();
+List<Contact> buildList = contactFactory.build(5);
 
 // Returns a saved Contact instance, based on default
 Contact create = contactFactory.create();
