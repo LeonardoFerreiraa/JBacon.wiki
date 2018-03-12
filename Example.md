@@ -57,11 +57,14 @@ public class ContactFactory extends JBacon<Contact> {
 // Returns a Contact instance that's not saved, based on default
 Contact build = contactFactory.build();
 
+// Returns a list of Contact instance that's not saved, based on default
+List<Contact> buildList = contactFactory.build();
+
 // Returns a saved Contact instance, based on default
 Contact create = contactFactory.create();
 
 // Returns a saved list of Contact instance, based on default
-List<Contact> contacts = contactFactory.create(5);
+List<Contact> createList = contactFactory.create(5);
 ```
 ## Using examples
 
@@ -75,9 +78,11 @@ example.setName("Leonardo Ferreira");
 
 Contact build = contactFactory.build(example);
 
+List<Contact> buildList = contactFactory.build(example);
+
 Contact create = contactFactory.create(example);
 
-List<Contact> = contactFactory.create(5, example);
+List<Contact> createList = contactFactory.create(5, example);
 ```
 
 ## Using templates
@@ -125,9 +130,12 @@ public class ContactFactory extends JBacon<Contact> {
 // Returns a Contact instance that's not saved, based on invalid template
 Contact build = contactFactory.build("invalid");
 
+// Returns a list of Contact instance that's not saved, based on invalid template
+List<Contact> buildList = contactFactory.build("invalid");
+
 // Returns a saved Contact instance, based on invalid template
 Contact create = contactFactory.create("invalid");
 
 // Returns a saved list of Contact instance, based on invalid template
-List<Contact> contacts = contactFactory.create(5, "invalid");
+List<Contact> createList = contactFactory.create(5, "invalid");
 ```
