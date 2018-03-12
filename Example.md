@@ -95,7 +95,7 @@ public class ContactFactory extends JBacon<Contact> {
     private ContactRepository contactRepository;
 
     @Override
-    public Contact getDefault() {
+    protected Contact getDefault() {
         Faker faker = new Faker(new Locale("pt", "BR"));
         Contact contact = new Contact();
         contact.setName(faker.name().fullName());
@@ -105,7 +105,7 @@ public class ContactFactory extends JBacon<Contact> {
     }
 
     @JBaconTemplate("invalid")
-    public Contact invalidContact() {
+    protected Contact invalidContact() {
         Faker faker = new Faker(new Locale("pt", "BR"));
         Contact contact = new Contact();
         contact.setName(faker.name().fullName());
@@ -115,12 +115,12 @@ public class ContactFactory extends JBacon<Contact> {
     }
 
     @Override
-    public Contact getEmpty() {
+    protected Contact getEmpty() {
         return new Contact();
     }
 
     @Override
-    public void persist(Contact contact) {
+    protected void persist(Contact contact) {
         contactRepository.save(contact);
     }
 }
