@@ -1,11 +1,12 @@
-# 1.1.0
+# 1.1.0 - 2018-03-11
 - [BuildList operation #2](https://github.com/LeonardoFerreiraa/JBacon/issues/2)
 - Large refactor in project structure
 
-# 1.0.1
+# 1.0.1 - 2018-02-13
 - [Avoid direct call to getDefault method #1](https://github.com/LeonardoFerreiraa/JBacon/issues/1)
 
-# 1.0.0 :beers: 
+# 1.0.0 - 2018-02-04
+- JBacon first release :beers:
 - Create operation
 - CreateList operation
 - Build operation
