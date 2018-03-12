@@ -6,14 +6,14 @@ Maven:
 <dependency>
     <groupId>br.com.leonardoferreira</groupId>
     <artifactId>JBacon</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-testCompile "br.com.leonardoferreira:JBacon:1.0.0"
+testCompile "br.com.leonardoferreira:JBacon:1.1.0"
 ```
 
 # Usage
@@ -30,7 +30,7 @@ public class ContactFactory extends JBacon<Contact> {
     private ContactRepository contactRepository;
 
     @Override
-    public Contact getDefault() {
+    protected Contact getDefault() {
         Faker faker = new Faker(new Locale("pt", "BR"));
         Contact contact = new Contact();
         contact.setName(faker.name().fullName());
@@ -40,12 +40,12 @@ public class ContactFactory extends JBacon<Contact> {
     }
 
     @Override
-    public Contact getEmpty() {
+    protected Contact getEmpty() {
         return new Contact();
     }
 
     @Override
-    public void persist(Contact contact) {
+    protected void persist(Contact contact) {
         contactRepository.save(contact);
     }
 }
