@@ -1,3 +1,6 @@
+# 1.1.2 - 2018-05-23
+- Using lombok only in compile
+
 # 1.1.0 - 2018-03-11
 - [BuildList operation #2](https://github.com/LeonardoFerreiraa/JBacon/issues/2)
 - Large refactor in project structure
