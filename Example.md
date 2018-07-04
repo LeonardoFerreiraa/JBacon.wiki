@@ -6,14 +6,14 @@ Maven:
 <dependency>
     <groupId>br.com.leonardoferreira</groupId>
     <artifactId>JBacon</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.2</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-testCompile "br.com.leonardoferreira:JBacon:1.1.0"
+testCompile "br.com.leonardoferreira:JBacon:1.1.2"
 ```
 
 # Usage
@@ -78,7 +78,7 @@ example.setName("Leonardo Ferreira");
 
 Contact build = contactFactory.build(example);
 
-List<Contact> buildList = contactFactory.build(example);
+List<Contact> buildList = contactFactory.build(5, example);
 
 Contact create = contactFactory.create(example);
 
@@ -131,7 +131,7 @@ public class ContactFactory extends JBacon<Contact> {
 Contact build = contactFactory.build("invalid");
 
 // Returns a list of Contact instance that's not saved, based on invalid template
-List<Contact> buildList = contactFactory.build("invalid");
+List<Contact> buildList = contactFactory.build(5, "invalid");
 
 // Returns a saved Contact instance, based on invalid template
 Contact create = contactFactory.create("invalid");
