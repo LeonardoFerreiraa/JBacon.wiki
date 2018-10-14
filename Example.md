@@ -6,14 +6,14 @@ Maven:
 <dependency>
     <groupId>br.com.leonardoferreira</groupId>
     <artifactId>JBacon</artifactId>
-    <version>1.1.2</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-testCompile "br.com.leonardoferreira:JBacon:1.1.2"
+testCompile "br.com.leonardoferreira:JBacon:1.2.0"
 ```
 
 # Usage
@@ -83,6 +83,31 @@ List<Contact> buildList = contactFactory.build(5, example);
 Contact create = contactFactory.create(example);
 
 List<Contact> createList = contactFactory.create(5, example);
+```
+
+Other example syntax supported
+
+```
+Contact build = contactFactory.build(empty -> {
+    empty.setName("Leonardo Ferreira");
+    empty.setEmail("mail@leonardoferreira.com.br");
+});
+
+List<Contact> buildList = contactFactory.build(5, empty -> {
+    empty.setName("Leonardo Ferreira");
+    empty.setEmail("mail@leonardoferreira.com.br");
+});
+
+Contact create = contactFactory.create(empty -> {
+    empty.setName("Leonardo Ferreira");
+    empty.setEmail("mail@leonardoferreira.com.br");
+});
+
+List<Contact> createList = contactFactory.create(5, empty -> {
+    empty.setName("Leonardo Ferreira");
+    empty.setEmail("mail@leonardoferreira.com.br");
+});
+
 ```
 
 ## Using templates
