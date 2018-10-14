@@ -1,3 +1,6 @@
+# 1.2.0 - 2018-10-14
+- [Allow use lambda to give a example #6](https://github.com/LeonardoFerreiraa/JBacon/issues/5)
+
 # 1.1.2 - 2018-05-23
 - Using lombok only in compile
 
