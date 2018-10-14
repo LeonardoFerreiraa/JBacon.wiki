@@ -87,7 +87,7 @@ List<Contact> createList = contactFactory.create(5, example);
 
 Other example syntax supported
 
-```
+```java
 Contact build = contactFactory.build(empty -> {
     empty.setName("Leonardo Ferreira");
     empty.setEmail("mail@leonardoferreira.com.br");
