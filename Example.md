@@ -6,14 +6,14 @@ Maven:
 <dependency>
     <groupId>br.com.leonardoferreira</groupId>
     <artifactId>JBacon</artifactId>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-testCompile "br.com.leonardoferreira:JBacon:1.2.0"
+testCompile "br.com.leonardoferreira:JBacon:1.2.1"
 ```
 
 # Usage
