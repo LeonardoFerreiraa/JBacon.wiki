@@ -1,3 +1,5 @@
+# 1.2.1 - 2018-10-21
+- [Change BeanUtils to avoid call Getters and Setters](https://github.com/LeonardoFerreiraa/JBacon/pull/7)
 # 1.2.0 - 2018-10-14
 - [Allow use lambda to give a example #6](https://github.com/LeonardoFerreiraa/JBacon/issues/5)
 
